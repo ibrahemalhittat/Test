@@ -8,9 +8,43 @@ extends Node
 var speed_index: int = 1          # index into Defs.SPEEDS; 1 == normal speed
 var _prev_running_index: int = 1  # remembers speed to restore after unpause
 
+# --- Calendar ---
+var time_of_day: float = 8.0 * Defs.DAY_LENGTH / Defs.HOURS_PER_DAY  # start 08:00
+var day: int = 1
+var _was_night: bool = false
+
 func _ready() -> void:
 	# Allow pausing/speed input to be handled while the tree is paused too.
 	process_mode = Node.PROCESS_MODE_ALWAYS
+
+func _process(delta: float) -> void:
+	var sd := scaled_delta(delta)
+	if sd <= 0.0:
+		return
+	time_of_day += sd
+	if time_of_day >= Defs.DAY_LENGTH:
+		time_of_day -= Defs.DAY_LENGTH
+		day += 1
+		EventBus.day_passed.emit(day)
+	var night := is_night()
+	if night != _was_night:
+		_was_night = night
+		EventBus.night_changed.emit(night)
+
+## Current hour in 0..24 (float).
+func hour() -> float:
+	return time_of_day / Defs.DAY_LENGTH * Defs.HOURS_PER_DAY
+
+func is_night() -> bool:
+	var h := hour()
+	return h >= Defs.NIGHT_START_HOUR or h < Defs.NIGHT_END_HOUR
+
+## "Day 3  14:30" style label.
+func clock_text() -> String:
+	var h := hour()
+	var hh := int(h)
+	var mm := int((h - hh) * 60.0)
+	return "Day %d   %02d:%02d" % [day, hh, mm]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_pause"):

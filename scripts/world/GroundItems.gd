@@ -55,6 +55,20 @@ func amount_at(cell: Vector2i, res: int) -> int:
 func has_any(cell: Vector2i) -> bool:
 	return _items.has(cell)
 
+## Cell of the nearest loose stack containing `res` (by grid distance).
+## Sentinel (-1,-1) if none exist. Used by hungry colonists to find food.
+func find_nearest(from_cell: Vector2i, res: int) -> Vector2i:
+	var best := Vector2i(-1, -1)
+	var best_d := INF
+	for cell in _items:
+		if _items[cell].get(res, 0) <= 0:
+			continue
+		var d := from_cell.distance_to(cell)
+		if d < best_d:
+			best_d = d
+			best = cell
+	return best
+
 ## Re-post haul jobs for every loose stack sitting outside a stockpile.
 ## Called when a new stockpile is created so existing piles get collected.
 func repost_hauls() -> void:

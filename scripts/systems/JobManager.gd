@@ -67,6 +67,26 @@ func add_haul_job(source: Vector2i, res: int, amount: int, dest: Vector2i) -> Jo
 	j.work_required = Defs.HAUL_PICKUP_WORK
 	return _add(j)
 
+## Queue a farm action (SOW or HARVEST) on a grow-zone cell.
+func add_farm_job(cell: Vector2i, job_type: int, world: World) -> Job:
+	if _by_cell.has(cell):
+		return _by_cell[cell]
+	if not world.is_walkable(cell):
+		return null
+	var j := Job.new(job_type, cell)
+	j.work_required = Defs.SOW_WORK if job_type == Defs.JobType.SOW else Defs.HARVEST_WORK
+	_by_cell[cell] = j
+	return _add(j)
+
+## Queue cooking crops into meals at a stove cell. Deduped per stove.
+func add_cook_job(cell: Vector2i, world: World) -> Job:
+	if _by_cell.has(cell):
+		return _by_cell[cell]
+	var j := Job.new(Defs.JobType.COOK, cell)
+	j.work_required = Defs.COOK_WORK
+	_by_cell[cell] = j
+	return _add(j)
+
 # ---------------------------------------------------------------------------
 # Claiming / completing
 # ---------------------------------------------------------------------------
