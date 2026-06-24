@@ -1,0 +1,78 @@
+; Engine configuration file.
+; Godot 4.3+ required (uses TileMapLayer + AStarGrid2D).
+
+config_version=5
+
+[application]
+
+config/name="Colony — RimWorld-like v0.5"
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.3")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Defs="*res://scripts/core/Defs.gd"
+EventBus="*res://scripts/core/EventBus.gd"
+GameClock="*res://scripts/core/GameClock.gd"
+ResourceLedger="*res://scripts/systems/ResourceLedger.gd"
+JobManager="*res://scripts/systems/JobManager.gd"
+SaveManager="*res://scripts/systems/SaveManager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[input]
+
+pan_up={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":87,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+pan_down={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":83,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+pan_left={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":65,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+pan_right={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":68,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+cam_zoom_in={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":4194320,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+cam_zoom_out={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":4194322,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+toggle_pause={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":32,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+speed_1={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":49,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+speed_2={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":50,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+speed_3={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":51,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+cancel_mode={
+"deadzone": 0.5,
+"events": [{"type":"key","keycode":4194305,"physical_keycode":0,"unicode":0,"echo":false}]
+}
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.12, 0.13, 0.15, 1)

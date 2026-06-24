@@ -1,0 +1,13 @@
+# Godot 4 (https://github.com/github/gitignore)
+.godot/
+/android/
+/builds/
+
+# Exported / packaged builds
+*.exe
+*.pck
+*.zip
+
+# Editor / OS cruft
+.DS_Store
+*.tmp
